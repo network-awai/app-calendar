@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-calendar
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appcalendar.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-calendar")
+  (:iri-base "https://itonami.cloud/ns/app-calendar#")
+
+  (class :app-calendar/CalendarEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:app-calendar/DomainGovernedArtifact])
+    (:primary-key :app-calendar/entityId)
+    (:required [:app-calendar/entityId :app-calendar/title :app-calendar/description :app-calendar/startTime :app-calendar/endTime :app-calendar/isRecurring :app-calendar/recurrenceInterval])
+    (:invariant "Every CalendarEvent must have a non-empty title and a startTime strictly before endTime.")
+    (:meaning "S-form specification governing the shape and invariants of calendar event records."))
+
+  (class :app-calendar/CalendarParticipant
+    (:extends [:kotoba/Resource])
+    (:implements [:app-calendar/DomainGovernedArtifact])
+    (:primary-key :app-calendar/entityId)
+    (:required [:app-calendar/entityId :app-calendar/displayName :app-calendar/role :app-calendar/responseStatus :app-calendar/isAutomated])
+    (:invariant "Participant role must be one of organizer, attendee, or observer; responseStatus must be one of accepted, declined, tentative, or pending.")
+    (:meaning "S-form specification constraining valid participant roles and response statuses."))
+
+  (class :app-calendar/AiueosModule
+    (:extends [:kotoba/Resource])
+    (:implements [:app-calendar/DomainGovernedArtifact])
+    (:primary-key :app-calendar/entityId)
+    (:required [:app-calendar/entityId :app-calendar/moduleName :app-calendar/sourceLanguage :app-calendar/wasmArtifactPath :app-calendar/provenancePath :app-calendar/publicationPath :app-calendar/buildTimestamp])
+    (:invariant "Each AiueosModule must reference exactly one provenancePath and one publicationPath, both of which must be valid EDN file paths.")
+    (:meaning "S-form specification for AIUEOS dApp module metadata and WASM artifact provenance tracking."))
+
+  (class :app-calendar/KotobaDatomicGraph
+    (:extends [:kotoba/Resource])
+    (:implements [:app-calendar/DomainGovernedArtifact])
+    (:primary-key :app-calendar/entityId)
+    (:required [:app-calendar/entityId :app-calendar/graphSchema :app-calendar/datomicShape :app-calendar/validationStatus :app-calendar/lastValidatedAt :app-calendar/nodeCount])
+    (:invariant "A KotobaDatomicGraph with validationStatus of valid must have nodeCount greater than zero and lastValidatedAt within the last 24 hours.")
+    (:meaning "S-form specification for Kotoba datomic graph schema validation and node integrity."))
+
+  (class :app-calendar/AppViewComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:app-calendar/DomainGovernedArtifact])
+    (:primary-key :app-calendar/entityId)
+    (:required [:app-calendar/entityId :app-calendar/componentName :app-calendar/routePath :app-calendar/buildTool :app-calendar/cssFramework :app-calendar/isDeployed :app-calendar/deploymentTimestamp])
+    (:invariant "An AppViewComponent with isDeployed set to true must have a non-null deploymentTimestamp.")
+    (:meaning "S-form specification for Svelte component metadata and deployment lifecycle."))
+
+  (class :app-calendar/TerminusDbStore
+    (:extends [:kotoba/Resource])
+    (:implements [:app-calendar/DomainGovernedArtifact])
+    (:primary-key :app-calendar/entityId)
+    (:required [:app-calendar/entityId :app-calendar/storeName :app-calendar/schemaVersion :app-calendar/migrationStatus :app-calendar/lastMigratedAt :app-calendar/recordCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A TerminusDB-backed persistent store used for calendar data persistence and graph operations."))
+
+  (relation :app-calendar/eventHasParticipant
+    (:from :app-calendar/CalendarEvent)
+    (:to :app-calendar/CalendarParticipant)
+    (:foreign-key :app-calendar/entityId))
+
+  (relation :app-calendar/moduleProducesGraph
+    (:from :app-calendar/AiueosModule)
+    (:to :app-calendar/KotobaDatomicGraph)
+    (:foreign-key :app-calendar/entityId))
+
+  (relation :app-calendar/componentRendersEvent
+    (:from :app-calendar/AppViewComponent)
+    (:to :app-calendar/CalendarEvent)
+    (:foreign-key :app-calendar/entityId))
+
+  (relation :app-calendar/storePersistsGraph
+    (:from :app-calendar/TerminusDbStore)
+    (:to :app-calendar/KotobaDatomicGraph)
+    (:foreign-key :app-calendar/entityId))
+
+  (relation :app-calendar/storeHostsComponent
+    (:from :app-calendar/TerminusDbStore)
+    (:to :app-calendar/AppViewComponent)
+    (:foreign-key :app-calendar/entityId))
+
+  (action :app-calendar/create-calendar-event
+    (:target :app-calendar/CalendarEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new calendar event with required title, start time, and end time."))
+
+  (action :app-calendar/register-participant
+    (:target :app-calendar/CalendarParticipant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new participant with a display name and role assignment."))
+
+  (action :app-calendar/validate-kotoba-graph
+    (:target :app-calendar/KotobaDatomicGraph)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the datomic shape validation against the Kotoba S-form specification and updates validation status."))
+
+  (action :app-calendar/deploy-appview-component
+    (:target :app-calendar/AppViewComponent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an app view component as deployed and records the deployment timestamp."))
+
+  (action :app-calendar/migrate-terminusdb-store
+    (:target :app-calendar/TerminusDbStore)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a schema migration for the TerminusDB store and updates migration status."))
+
+)
