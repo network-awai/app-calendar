@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-calendar-v1",
+  "ontologyApiName": "networkAwaiAppCalendar",
+  "ontologySha256": "44a6e041c2cb5378ba6b18a80f239a3b711def71280c6f73d04aa7e4fd052a5f",
+  "ontologyMetadataSha256": "d8a35f093bd82a9294afad1c27e70ae1585e9925791ad19844d8b18b0dd24c18",
+  "sdkTreeSha256": "df17ebc97663511326bea70b03d97ddb22750b77792b70efe2eebf37eae685f1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "23e92d24a035f5df5de564286ad0b8d1b75505b7b45c450a53b1e1fb033f1191"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "329c0ac1a7d6e88779dd408e0891d3081d1adf9abbc8114ec699d305db5be902"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "191d082c72a318e5a12e195bf0b781d98bc62d334d523aa647bade11e31650dd"
+    },
+    {
+      "path": "sdk/ontology/actions/createCalendarEvent.ts",
+      "sha256": "01c9a92e5ccef2a5a0807749c57a44f013952f08d44fc7079aa6ca12e754f8f2"
+    },
+    {
+      "path": "sdk/ontology/actions/deployAppviewComponent.ts",
+      "sha256": "4a451086b6af964fb5df814c84143484c099c881f323e8e0bb081d10776d8aec"
+    },
+    {
+      "path": "sdk/ontology/actions/migrateTerminusdbStore.ts",
+      "sha256": "6b9e4ad8561b8d71bac34da7cdc499546228d15bfd8945a3636767598fce5a6d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerParticipant.ts",
+      "sha256": "8b015393189808c4b4bf2baf1586b179505263cb3631948cc2c0e6123656e73a"
+    },
+    {
+      "path": "sdk/ontology/actions/validateKotobaGraph.ts",
+      "sha256": "f5fd91db9039b454a254a5d9fffdc0303b16219f4d4fa9d1aceb1a95a600a924"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c0e7d2da7e2e99cc5bee3e2ab5561e0af695eb485548621091139f561d006d09"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "929b7291d2a47e8fbd4be55908c465a9309d0087e150882564ae0d41dc0b646d"
+    },
+    {
+      "path": "sdk/ontology/objects/AiueosModule.ts",
+      "sha256": "d9b60c92564ecff44e911a2c1cb69bc0af611929267aff7e8f5a9cdf055762fc"
+    },
+    {
+      "path": "sdk/ontology/objects/AppViewComponent.ts",
+      "sha256": "1fce5d43253ae9b97c0d181b61139cc794a390b8a9bf1b72c4d7c69f842f4c4c"
+    },
+    {
+      "path": "sdk/ontology/objects/CalendarEvent.ts",
+      "sha256": "1ee525436fea35063aa126d841f275b7e55e95aef14c6b337978dbd46431cc69"
+    },
+    {
+      "path": "sdk/ontology/objects/CalendarParticipant.ts",
+      "sha256": "1a94ff99e4edcaf37cefd5e05c0548f59f13866fbe080936f1aa8885b27c6b0f"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaDatomicGraph.ts",
+      "sha256": "bbd4e906c71b33737f9c43bea5d3b0784fbd5965e99e3c804e133b48f36e2b2d"
+    },
+    {
+      "path": "sdk/ontology/objects/TerminusDbStore.ts",
+      "sha256": "3f364738a5504b6757ceab5d6cc15b7636e1e975568e8330ec545e7251f169ca"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
