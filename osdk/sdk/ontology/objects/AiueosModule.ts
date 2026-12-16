@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CalendarEvent } from './CalendarEvent.js';
 import type { KotobaDatomicGraph } from './KotobaDatomicGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,21 +19,25 @@ import type {
 export namespace AiueosModule {
   export type PropertyKeys =
     | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'moduleName'
-    | 'provenancePath'
-    | 'publicationPath'
+    | 'ontologyVerificationState'
+    | 'provenanceDigest'
+    | 'publicationDigest'
+    | 'repositoryAnchorId'
     | 'sourceLanguage'
+    | 'targetFormat'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wasmArtifactPath';
+    | 'validationDigest';
 
   export interface Links {
-    readonly producedGraphs: KotobaDatomicGraph.ObjectSet;
+    readonly drivenEvents: CalendarEvent.ObjectSet;
+    readonly validationGraphs: KotobaDatomicGraph.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +47,12 @@ export namespace AiueosModule {
      *   display name: 'BuildTimestamp'
      */
     readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +92,39 @@ export namespace AiueosModule {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenancePath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provenancePath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationPath'
+     *   display name: 'ProvenanceDigest'
      */
-    readonly publicationPath: $PropType['string'] | undefined;
+    readonly provenanceDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDigest'
+     */
+    readonly publicationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceLanguage'
      */
     readonly sourceLanguage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetFormat'
+     */
+    readonly targetFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +137,6 @@ export namespace AiueosModule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WasmArtifactPath'
-     */
-    readonly wasmArtifactPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +167,7 @@ export interface AiueosModule extends $ObjectTypeDefinition {
     strictProps: AiueosModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AiueosModule';
-    description: 'A WASM-compiled ClojureScript module within the AIUEOS dApp layer, responsible for calendar operations.';
+    description: 'A WASM-compiled ClojureScript module (calendar-ids, calendar-page, calendar-update) with provenance and publication metadata.';
     displayName: 'AIUEOS Module';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface AiueosModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedGraphs: $ObjectMetadata.Link<KotobaDatomicGraph, true>;
+      drivenEvents: $ObjectMetadata.Link<CalendarEvent, true>;
+      validationGraphs: $ObjectMetadata.Link<KotobaDatomicGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,6 +195,12 @@ export interface AiueosModule extends $ObjectTypeDefinition {
        *   display name: 'BuildTimestamp'
        */
       buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +240,39 @@ export interface AiueosModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenancePath'
+       *   display name: 'OntologyVerificationState'
        */
-      provenancePath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationPath'
+       *   display name: 'ProvenanceDigest'
        */
-      publicationPath: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDigest'
+       */
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceLanguage'
        */
       sourceLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetFormat'
+       */
+      targetFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +285,6 @@ export interface AiueosModule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WasmArtifactPath'
-       */
-      wasmArtifactPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AiueosModule';
     status: 'ACTIVE';

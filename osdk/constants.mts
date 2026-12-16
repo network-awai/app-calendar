@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "network-awai/app-calendar" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-calendar-v1" as const;
-export const ONTOLOGY_NAMESPACE = "network.awai.appcalendar" as const;
+export const ONTOLOGY_NAMESPACE = "network.awai.appcalendarawai" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppCalendar" as const;
-export const ONTOLOGY_DISPLAY_NAME = "App Calendar Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the network-awai app-calendar system, modelling calendar events, participants, AIUEOS dApp modules, and Kotoba datomic graph structures." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/app-calendar-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "AWAI App Calendar Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the network-awai app-calendar system, modelling calendar events, participants, AIUEOS modules, Kotoba datomic graphs, and terminusdb stores with WASM-compiled artifact provenance" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "appCalendarAwaiToRepositoryAnchor",
+    "fromObject": "CalendarEvent",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "appCalendarAwaiToCanonicalParent",
+    "fromObject": "CalendarEvent",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
+export const SDK_PACKAGE_NAME = "@itonami/app-calendar-awai-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -21,8 +43,8 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "CalendarParticipant": "entityId",
   "AiueosModule": "entityId",
   "KotobaDatomicGraph": "entityId",
-  "AppViewComponent": "entityId",
-  "TerminusDbStore": "entityId"
+  "TerminusDbStore": "entityId",
+  "AppViewComponent": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "create-calendar-event": {
@@ -33,16 +55,16 @@ export const ACTION_BINDINGS = {
     "objectType": "CalendarParticipant",
     "primaryKey": "entityId"
   },
-  "validate-kotoba-graph": {
-    "objectType": "KotobaDatomicGraph",
-    "primaryKey": "entityId"
-  },
   "deploy-appview-component": {
     "objectType": "AppViewComponent",
     "primaryKey": "entityId"
   },
   "migrate-terminusdb-store": {
     "objectType": "TerminusDbStore",
+    "primaryKey": "entityId"
+  },
+  "validate-kotoba-graph": {
+    "objectType": "KotobaDatomicGraph",
     "primaryKey": "entityId"
   }
 } as const;

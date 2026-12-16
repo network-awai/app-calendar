@@ -15,7 +15,9 @@ export {
   AppViewComponent,
   CalendarEvent,
   CalendarParticipant,
+  RepositoryAnchor,
   KotobaDatomicGraph,
+  SekaiShushuDomain,
   TerminusDbStore,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

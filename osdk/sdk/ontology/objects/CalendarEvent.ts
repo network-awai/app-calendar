@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CalendarParticipant } from './CalendarParticipant.js';
+import type { AiueosModule } from './AiueosModule.js';
 import type { AppViewComponent } from './AppViewComponent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +21,7 @@ import type {
 
 export namespace CalendarEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'description'
     | 'egressPermitted'
@@ -26,18 +30,29 @@ export namespace CalendarEvent {
     | 'executionMode'
     | 'governanceStatus'
     | 'isRecurring'
+    | 'ontologyVerificationState'
     | 'recurrenceInterval'
+    | 'repositoryAnchorId'
     | 'startTime'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly drivingModule: $SingleLinkAccessor<AiueosModule>;
     readonly participants: CalendarParticipant.ObjectSet;
     readonly renderingComponent: $SingleLinkAccessor<AppViewComponent>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +104,21 @@ export namespace CalendarEvent {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RecurrenceInterval'
      */
     readonly recurrenceInterval: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +173,7 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
     strictProps: CalendarEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CalendarEvent';
-    description: 'A scheduled event within the app-calendar system, representing a time-bound activity with participants.';
+    description: 'A scheduled calendar event managed by the app-calendar Svelte application, linked to participants and AIUEOS modules.';
     displayName: 'Calendar Event';
     icon: {
       type: 'blueprint';
@@ -155,19 +182,28 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      drivingModule: $ObjectMetadata.Link<AiueosModule, false>;
       participants: $ObjectMetadata.Link<CalendarParticipant, true>;
       renderingComponent: $ObjectMetadata.Link<AppViewComponent, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +255,21 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RecurrenceInterval'
        */
       recurrenceInterval: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

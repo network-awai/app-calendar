@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerParticipant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    attendanceRate: {
+      displayName: 'AttendanceRate';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,16 +59,28 @@ export namespace registerParticipant {
       nullable: false;
       type: 'string';
     };
-    isAutomated: {
-      displayName: 'IsAutomated';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    responseStatus: {
-      displayName: 'ResponseStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     role: {
@@ -80,9 +104,13 @@ export namespace registerParticipant {
   };
 
   /**
-   * Registers a new participant with a display name and role assignment.
+   * Registers a participant to a calendar event with role assignment and attendance tracking.
    */
   export interface Params {
+    readonly attendanceRate?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly displayName: ActionParam.PrimitiveType<'string'>;
@@ -95,9 +123,13 @@ export namespace registerParticipant {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAutomated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly responseStatus: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly role: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace registerParticipant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new participant with a display name and role assignment.
+     * Registers a participant to a calendar event with role assignment and attendance tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerParticipant.Params,
@@ -124,20 +156,24 @@ export namespace registerParticipant {
 }
 
 /**
- * Registers a new participant with a display name and role assignment.
+ * Registers a participant to a calendar event with role assignment and attendance tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} [attendanceRate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAutomated]
- * @param {ActionParam.PrimitiveType<"string">} responseStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} role
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace registerParticipant {
 export interface registerParticipant extends ActionDefinition<registerParticipant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerParticipant';
-    description: 'Registers a new participant with a display name and role assignment.';
+    description: 'Registers a participant to a calendar event with role assignment and attendance tracking.';
     displayName: 'Register Participant';
     modifiedEntities: {
       CalendarParticipant: {

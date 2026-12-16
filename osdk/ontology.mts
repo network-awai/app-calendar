@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-calendar under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objCalendarEvent = defineObject({
   apiName: "CalendarEvent",
   displayName: "Calendar Event",
   pluralDisplayName: "Calendar Events",
-  description: "A scheduled event within the app-calendar system, representing a time-bound activity with participants.",
+  description: "A scheduled calendar event managed by the app-calendar Svelte application, linked to participants and AIUEOS modules.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -96,10 +140,13 @@ export const objCalendarEvent = defineObject({
     endTime: ts(),
     isRecurring: bool(),
     recurrenceInterval: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objCalendarParticipant = defineObject({
   apiName: "CalendarParticipant",
   displayName: "Calendar Participant",
   pluralDisplayName: "Calendar Participants",
-  description: "An entity that participates in a calendar event, such as a user or automated agent.",
+  description: "An individual or entity registered to attend a calendar event, tracked via the registerParticipant action.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,12 +164,16 @@ export const objCalendarParticipant = defineObject({
     entityId: str(),
     displayName: str(),
     role: str(),
-    responseStatus: str(),
-    isAutomated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationTimestamp: ts(),
+    isActive: bool(),
+    attendanceRate: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +183,7 @@ export const objAiueosModule = defineObject({
   apiName: "AiueosModule",
   displayName: "AIUEOS Module",
   pluralDisplayName: "AIUEOS Modules",
-  description: "A WASM-compiled ClojureScript module within the AIUEOS dApp layer, responsible for calendar operations.",
+  description: "A WASM-compiled ClojureScript module (calendar-ids, calendar-page, calendar-update) with provenance and publication metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,14 +191,17 @@ export const objAiueosModule = defineObject({
     entityId: str(),
     moduleName: str(),
     sourceLanguage: str(),
-    wasmArtifactPath: str(),
-    provenancePath: str(),
-    publicationPath: str(),
+    targetFormat: str(),
     buildTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    provenanceDigest: str(),
+    publicationDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,46 +211,24 @@ export const objKotobaDatomicGraph = defineObject({
   apiName: "KotobaDatomicGraph",
   displayName: "Kotoba Datomic Graph",
   pluralDisplayName: "Kotoba Datomic Graphs",
-  description: "A datomic-shaped graph structure managed by the Kotoba S-form specification for calendar data.",
+  description: "A Kotoba S-form datomic graph used for ontology validation and parity testing across calendar modules.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     graphSchema: str(),
-    datomicShape: str(),
-    validationStatus: str(),
-    lastValidatedAt: ts(),
+    validationTimestamp: ts(),
+    isValid: bool(),
     nodeCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAppViewComponent = defineObject({
-  apiName: "AppViewComponent",
-  displayName: "App View Component",
-  pluralDisplayName: "App View Components",
-  description: "A Svelte-based UI component rendered in the appview layer for calendar interactions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    componentName: str(),
-    routePath: str(),
-    buildTool: str(),
-    cssFramework: str(),
-    isDeployed: bool(),
-    deploymentTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    edgeCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,7 +238,7 @@ export const objTerminusDbStore = defineObject({
   apiName: "TerminusDbStore",
   displayName: "TerminusDB Store",
   pluralDisplayName: "TerminusDB Stores",
-  description: "A TerminusDB-backed persistent store used for calendar data persistence and graph operations.",
+  description: "A TerminusDB-backed persistent store for calendar data, initialised via the init-terminusdb script.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -214,13 +246,45 @@ export const objTerminusDbStore = defineObject({
     entityId: str(),
     storeName: str(),
     schemaVersion: str(),
-    migrationStatus: str(),
-    lastMigratedAt: ts(),
-    recordCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    migrationTimestamp: ts(),
+    isHealthy: bool(),
+    documentCount: int(),
+    storageSizeBytes: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAppViewComponent = defineObject({
+  apiName: "AppViewComponent",
+  displayName: "AppView Component",
+  pluralDisplayName: "AppView Components",
+  description: "A deployable Svelte-based UI component (calendar-mcp-component) served via Cloudflare Workers with XRPC integration.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    componentName: str(),
+    framework: str(),
+    buildTimestamp: ts(),
+    isDeployed: bool(),
+    kotodamaDigest: str(),
+    wranglerWorkerName: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -249,23 +313,69 @@ export const linkEventHasParticipant = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkModuleProducesGraph = defineLink({
-  apiName: "moduleProducesGraph",
+export const linkEventDrivenByModule = defineLink({
+  apiName: "eventDrivenByModule",
   one: {
     object: objAiueosModule,
     metadata: {
-      apiName: "producedGraphs",
-      displayName: "producedGraphs",
-      pluralDisplayName: "producedGraphs",
+      apiName: "drivenEvents",
+      displayName: "drivenEvents",
+      pluralDisplayName: "drivenEvents",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCalendarEvent,
+    metadata: {
+      apiName: "drivingModule",
+      displayName: "drivingModule",
+      pluralDisplayName: "drivingModule",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkModuleValidatedByGraph = defineLink({
+  apiName: "moduleValidatedByGraph",
+  one: {
+    object: objAiueosModule,
+    metadata: {
+      apiName: "validationGraphs",
+      displayName: "validationGraphs",
+      pluralDisplayName: "validationGraphs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKotobaDatomicGraph,
     metadata: {
-      apiName: "producingModule",
-      displayName: "producingModule",
-      pluralDisplayName: "producingModule",
+      apiName: "validatedModule",
+      displayName: "validatedModule",
+      pluralDisplayName: "validatedModule",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGraphBackedStore = defineLink({
+  apiName: "graphBackedStore",
+  one: {
+    object: objKotobaDatomicGraph,
+    metadata: {
+      apiName: "backingStores",
+      displayName: "backingStores",
+      pluralDisplayName: "backingStores",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTerminusDbStore,
+    metadata: {
+      apiName: "backedGraph",
+      displayName: "backedGraph",
+      pluralDisplayName: "backedGraph",
       visibility: "NORMAL",
     },
   },
@@ -295,57 +405,57 @@ export const linkComponentRendersEvent = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkStorePersistsGraph = defineLink({
-  apiName: "storePersistsGraph",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appCalendarAwaiToRepositoryAnchor",
   one: {
-    object: objTerminusDbStore,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "persistedGraphs",
-      displayName: "persistedGraphs",
-      pluralDisplayName: "persistedGraphs",
+      apiName: "appCalendarAwaiGovernedRecords",
+      displayName: "appCalendarAwaiGovernedRecords",
+      pluralDisplayName: "appCalendarAwaiGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotobaDatomicGraph,
+    object: objCalendarEvent,
     metadata: {
-      apiName: "persistingStore",
-      displayName: "persistingStore",
-      pluralDisplayName: "persistingStore",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkStoreHostsComponent = defineLink({
-  apiName: "storeHostsComponent",
+export const linkToCanonicalParent = defineLink({
+  apiName: "appCalendarAwaiToCanonicalParent",
   one: {
-    object: objTerminusDbStore,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "hostedComponents",
-      displayName: "hostedComponents",
-      pluralDisplayName: "hostedComponents",
+      apiName: "appCalendarAwaiDomainItems",
+      displayName: "appCalendarAwaiDomainItems",
+      pluralDisplayName: "appCalendarAwaiDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAppViewComponent,
+    object: objCalendarEvent,
     metadata: {
-      apiName: "hostingStore",
-      displayName: "hostingStore",
-      pluralDisplayName: "hostingStore",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreateCalendarEvent = defineCreateObjectAction({
   objectType: objCalendarEvent,
   apiName: "create-calendar-event",
   displayName: "Create Calendar Event",
-  description: "Creates a new calendar event with required title, start time, and end time.",
+  description: "Creates a new calendar event with validated timing and recurrence settings.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -364,32 +474,13 @@ export const actionRegisterParticipant = defineCreateObjectAction({
   objectType: objCalendarParticipant,
   apiName: "register-participant",
   displayName: "Register Participant",
-  description: "Registers a new participant with a display name and role assignment.",
+  description: "Registers a participant to a calendar event with role assignment and attendance tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     displayName: reqStr(),
     role: reqStr(),
-    responseStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateKotobaGraph = defineCreateObjectAction({
-  objectType: objKotobaDatomicGraph,
-  apiName: "validate-kotoba-graph",
-  displayName: "Validate Kotoba Graph",
-  description: "Runs the datomic shape validation against the Kotoba S-form specification and updates validation status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    graphSchema: reqStr(),
-    datomicShape: reqStr(),
-    validationStatus: reqStr(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,14 +492,14 @@ export const actionValidateKotobaGraph = defineCreateObjectAction({
 export const actionDeployAppviewComponent = defineCreateObjectAction({
   objectType: objAppViewComponent,
   apiName: "deploy-appview-component",
-  displayName: "Deploy App View Component",
-  description: "Marks an app view component as deployed and records the deployment timestamp.",
+  displayName: "Deploy AppView Component",
+  description: "Deploys a Svelte-based AppView component to Cloudflare Workers with kotodama validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     componentName: reqStr(),
-    routePath: reqStr(),
-    buildTool: reqStr(),
+    framework: reqStr(),
+    buildTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +512,32 @@ export const actionMigrateTerminusdbStore = defineCreateObjectAction({
   objectType: objTerminusDbStore,
   apiName: "migrate-terminusdb-store",
   displayName: "Migrate TerminusDB Store",
-  description: "Initiates a schema migration for the TerminusDB store and updates migration status.",
+  description: "Runs the migration.edn pipeline against a TerminusDB store instance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     storeName: reqStr(),
     schemaVersion: reqStr(),
-    migrationStatus: reqStr(),
+    migrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateKotobaGraph = defineCreateObjectAction({
+  objectType: objKotobaDatomicGraph,
+  apiName: "validate-kotoba-graph",
+  displayName: "Validate Kotoba Graph",
+  description: "Executes Kotoba S-form validation against the datomic graph and updates validity status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    graphSchema: reqStr(),
+    validationTimestamp: reqTs(),
+    isValid: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
