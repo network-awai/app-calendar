@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for network-awai/app-calendar
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appcalendarawai.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-calendar")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5170)
+    (:md/sha256 "e2cbdd1fb0ec06b0aeea4dec485d5a40e4debb4f0632f9eb25f1c7bf1e0e5344"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 583)
+    (:md/sha256 "2519ad3ba6f1181b46da5cec16032f41c4dc3c0aba500d0714815ab09ed0d0c1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/calendar-ids-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2073)
+    (:md/sha256 "f3f6a031a33d37d5640a5a32a064a8bc9b85f6940deec70b189d095c9bf8192b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/calendar-page-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2094)
+    (:md/sha256 "f1d7980b89cd0938a1d8b9c5c32fd3b55005a6d663ba1198c939c07297538e46"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/calendar-update-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 3170)
+    (:md/sha256 "ceec8a9551f0b6927089dfb4698a91a8845a7bb1b5b8feaa85cd09a9d4ee3dd1"))
+
+)

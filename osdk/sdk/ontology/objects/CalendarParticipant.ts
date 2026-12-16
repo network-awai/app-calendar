@@ -17,14 +17,18 @@ import type {
 
 export namespace CalendarParticipant {
   export type PropertyKeys =
+    | 'attendanceRate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAutomated'
-    | 'responseStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'role'
     | 'updatedAt'
     | 'validationDigest';
@@ -34,6 +38,18 @@ export namespace CalendarParticipant {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttendanceRate'
+     */
+    readonly attendanceRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +89,27 @@ export namespace CalendarParticipant {
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'IsActive'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly responseStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface CalendarParticipant extends $ObjectTypeDefinition {
     strictProps: CalendarParticipant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CalendarParticipant';
-    description: 'An entity that participates in a calendar event, such as a user or automated agent.';
+    description: 'An individual or entity registered to attend a calendar event, tracked via the registerParticipant action.';
     displayName: 'Calendar Participant';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface CalendarParticipant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       event: $ObjectMetadata.Link<CalendarEvent, false>;
@@ -151,6 +179,18 @@ export interface CalendarParticipant extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttendanceRate'
+       */
+      attendanceRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +230,27 @@ export interface CalendarParticipant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'IsActive'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      responseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

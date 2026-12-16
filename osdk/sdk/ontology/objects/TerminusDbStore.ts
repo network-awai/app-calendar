@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KotobaDatomicGraph } from './KotobaDatomicGraph.js';
-import type { AppViewComponent } from './AppViewComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,46 @@ import type {
 
 export namespace TerminusDbStore {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMigratedAt'
-    | 'migrationStatus'
-    | 'recordCount'
+    | 'isHealthy'
+    | 'migrationTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'schemaVersion'
+    | 'storageSizeBytes'
     | 'storeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostedComponents: AppViewComponent.ObjectSet;
-    readonly persistedGraphs: KotobaDatomicGraph.ObjectSet;
+    readonly backedGraph: $SingleLinkAccessor<KotobaDatomicGraph>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentCount'
+     */
+    readonly documentCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +84,39 @@ export namespace TerminusDbStore {
     /**
      *   property status: active
      *
-     *   display name: 'LastMigratedAt'
+     *   display name: 'IsHealthy'
      */
-    readonly lastMigratedAt: $PropType['timestamp'] | undefined;
+    readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MigrationStatus'
+     *   display name: 'MigrationTimestamp'
      */
-    readonly migrationStatus: $PropType['string'] | undefined;
+    readonly migrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SchemaVersion'
      */
     readonly schemaVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageSizeBytes'
+     */
+    readonly storageSizeBytes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface TerminusDbStore extends $ObjectTypeDefinition {
     strictProps: TerminusDbStore.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TerminusDbStore';
-    description: 'A TerminusDB-backed persistent store used for calendar data persistence and graph operations.';
+    description: 'A TerminusDB-backed persistent store for calendar data, initialised via the init-terminusdb script.';
     displayName: 'TerminusDB Store';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface TerminusDbStore extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostedComponents: $ObjectMetadata.Link<AppViewComponent, true>;
-      persistedGraphs: $ObjectMetadata.Link<KotobaDatomicGraph, true>;
+      backedGraph: $ObjectMetadata.Link<KotobaDatomicGraph, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +189,21 @@ export interface TerminusDbStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentCount'
+       */
+      documentCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +231,39 @@ export interface TerminusDbStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMigratedAt'
+       *   display name: 'IsHealthy'
        */
-      lastMigratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MigrationStatus'
+       *   display name: 'MigrationTimestamp'
        */
-      migrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      migrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'OntologyVerificationState'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SchemaVersion'
        */
       schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageSizeBytes'
+       */
+      storageSizeBytes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

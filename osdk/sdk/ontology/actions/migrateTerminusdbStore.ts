@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace migrateTerminusdbStore {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    documentCount: {
+      displayName: 'DocumentCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,29 +53,41 @@ export namespace migrateTerminusdbStore {
       nullable: false;
       type: 'string';
     };
-    lastMigratedAt: {
-      displayName: 'LastMigratedAt';
+    isHealthy: {
+      displayName: 'IsHealthy';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    migrationStatus: {
-      displayName: 'MigrationStatus';
+    migrationTimestamp: {
+      displayName: 'MigrationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    recordCount: {
-      displayName: 'RecordCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     schemaVersion: {
       displayName: 'SchemaVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    storageSizeBytes: {
+      displayName: 'StorageSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     storeName: {
       displayName: 'StoreName';
@@ -86,10 +110,14 @@ export namespace migrateTerminusdbStore {
   };
 
   /**
-   * Initiates a schema migration for the TerminusDB store and updates migration status.
+   * Runs the migration.edn pipeline against a TerminusDB store instance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly documentCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,13 +127,17 @@ export namespace migrateTerminusdbStore {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastMigratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly migrationStatus: ActionParam.PrimitiveType<'string'>;
+    readonly migrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly recordCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly storageSizeBytes?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly storeName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace migrateTerminusdbStore {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a schema migration for the TerminusDB store and updates migration status.
+     * Runs the migration.edn pipeline against a TerminusDB store instance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: migrateTerminusdbStore.Params,
@@ -132,21 +164,25 @@ export namespace migrateTerminusdbStore {
 }
 
 /**
- * Initiates a schema migration for the TerminusDB store and updates migration status.
+ * Runs the migration.edn pipeline against a TerminusDB store instance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [documentCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastMigratedAt]
- * @param {ActionParam.PrimitiveType<"string">} migrationStatus
- * @param {ActionParam.PrimitiveType<"integer">} [recordCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
+ * @param {ActionParam.PrimitiveType<"timestamp">} migrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} schemaVersion
+ * @param {ActionParam.PrimitiveType<"double">} [storageSizeBytes]
  * @param {ActionParam.PrimitiveType<"string">} storeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace migrateTerminusdbStore {
 export interface migrateTerminusdbStore extends ActionDefinition<migrateTerminusdbStore.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'migrateTerminusdbStore';
-    description: 'Initiates a schema migration for the TerminusDB store and updates migration status.';
+    description: 'Runs the migration.edn pipeline against a TerminusDB store instance.';
     displayName: 'Migrate TerminusDB Store';
     modifiedEntities: {
       TerminusDbStore: {

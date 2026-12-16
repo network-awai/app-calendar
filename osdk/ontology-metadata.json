@@ -2,7 +2,7 @@
   "actionTypes": {
     "create-calendar-event": {
       "apiName": "create-calendar-event",
-      "description": "Creates a new calendar event with required title, start time, and end time.",
+      "description": "Creates a new calendar event with validated timing and recurrence settings.",
       "displayName": "Create Calendar Event",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -127,12 +136,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "recurrenceInterval": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "RecurrenceInterval",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,8 +205,8 @@
     },
     "deploy-appview-component": {
       "apiName": "deploy-appview-component",
-      "description": "Marks an app view component as deployed and records the deployment timestamp.",
-      "displayName": "Deploy App View Component",
+      "description": "Deploys a Svelte-based AppView component to Cloudflare Workers with kotodama validation.",
+      "displayName": "Deploy AppView Component",
       "operations": [
         {
           "objectTypeApiName": "AppViewComponent",
@@ -187,13 +214,22 @@
         }
       ],
       "parameters": {
-        "buildTool": {
+        "buildTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildTool",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "componentName": {
@@ -212,24 +248,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "cssFramework": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CssFramework",
-          "required": false,
-          "typeClasses": []
-        },
-        "deploymentTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeploymentTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,6 +294,15 @@
               }
             }
           }
+        },
+        "framework": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Framework",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -321,13 +348,31 @@
           "required": false,
           "typeClasses": []
         },
-        "routePath": {
+        "kotodamaDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoutePath",
-          "required": true,
+          "displayName": "KotodamaDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -347,6 +392,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wranglerWorkerName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WranglerWorkerName",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.deploy-appview-component",
@@ -354,7 +408,7 @@
     },
     "migrate-terminusdb-store": {
       "apiName": "migrate-terminusdb-store",
-      "description": "Initiates a schema migration for the TerminusDB store and updates migration status.",
+      "description": "Runs the migration.edn pipeline against a TerminusDB store instance.",
       "displayName": "Migrate TerminusDB Store",
       "operations": [
         {
@@ -363,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -370,6 +433,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "documentCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DocumentCount",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -452,30 +524,39 @@
             }
           }
         },
-        "lastMigratedAt": {
+        "isHealthy": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsHealthy",
+          "required": false,
+          "typeClasses": []
+        },
+        "migrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastMigratedAt",
-          "required": false,
+          "displayName": "MigrationTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "migrationStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MigrationStatus",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "recordCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecordCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -486,6 +567,15 @@
           "description": "",
           "displayName": "SchemaVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "storageSizeBytes": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StorageSizeBytes",
+          "required": false,
           "typeClasses": []
         },
         "storeName": {
@@ -521,7 +611,7 @@
     },
     "register-participant": {
       "apiName": "register-participant",
-      "description": "Registers a new participant with a display name and role assignment.",
+      "description": "Registers a participant to a calendar event with role assignment and attendance tracking.",
       "displayName": "Register Participant",
       "operations": [
         {
@@ -530,6 +620,24 @@
         }
       ],
       "parameters": {
+        "attendanceRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AttendanceRate",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -628,22 +736,40 @@
             }
           }
         },
-        "isAutomated": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAutomated",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "responseStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResponseStatus",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "role": {
@@ -679,7 +805,7 @@
     },
     "validate-kotoba-graph": {
       "apiName": "validate-kotoba-graph",
-      "description": "Runs the datomic shape validation against the Kotoba S-form specification and updates validation status.",
+      "description": "Executes Kotoba S-form validation against the datomic graph and updates validity status.",
       "displayName": "Validate Kotoba Graph",
       "operations": [
         {
@@ -688,6 +814,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -697,13 +832,13 @@
           "required": true,
           "typeClasses": []
         },
-        "datomicShape": {
+        "edgeCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "DatomicShape",
-          "required": true,
+          "displayName": "EdgeCount",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -795,13 +930,13 @@
           "required": true,
           "typeClasses": []
         },
-        "lastValidatedAt": {
+        "isValid": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastValidatedAt",
-          "required": false,
+          "displayName": "IsValid",
+          "required": true,
           "typeClasses": []
         },
         "nodeCount": {
@@ -810,6 +945,24 @@
           },
           "description": "",
           "displayName": "NodeCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -831,12 +984,12 @@
           "required": true,
           "typeClasses": []
         },
-        "validationStatus": {
+        "validationTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ValidationStatus",
+          "displayName": "ValidationTimestamp",
           "required": true,
           "typeClasses": []
         }
@@ -847,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-calendar under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AiueosModule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,10 +1111,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedGraphs",
+          "apiName": "drivenEvents",
           "cardinality": "MANY",
-          "displayName": "producedGraphs",
-          "linkTypeRid": "ri.AiueosModule.module-produces-graph.KotobaDatomicGraph",
+          "displayName": "drivenEvents",
+          "linkTypeRid": "ri.AiueosModule.event-driven-by-module.CalendarEvent",
+          "objectTypeApiName": "CalendarEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validationGraphs",
+          "cardinality": "MANY",
+          "displayName": "validationGraphs",
+          "linkTypeRid": "ri.AiueosModule.module-validated-by-graph.KotobaDatomicGraph",
           "objectTypeApiName": "KotobaDatomicGraph",
           "status": "ACTIVE"
         }
@@ -978,7 +1131,7 @@
         "aliases": [],
         "apiName": "AiueosModule",
         "datasources": [],
-        "description": "A WASM-compiled ClojureScript module within the AIUEOS dApp layer, responsible for calendar operations.",
+        "description": "A WASM-compiled ClojureScript module (calendar-ids, calendar-page, calendar-update) with provenance and publication metadata.",
         "displayName": "AIUEOS Module",
         "icon": {
           "color": "#2D72D2",
@@ -994,6 +1147,18 @@
             },
             "displayName": "BuildTimestamp",
             "rid": "ri.AiueosModule.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AiueosModule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1072,24 +1237,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenancePath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenancePath",
-            "rid": "ri.AiueosModule.provenancePath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AiueosModule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationPath": {
+          "provenanceDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationPath",
-            "rid": "ri.AiueosModule.publicationPath",
+            "displayName": "ProvenanceDigest",
+            "rid": "ri.AiueosModule.provenanceDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationDigest",
+            "rid": "ri.AiueosModule.publicationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AiueosModule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1102,6 +1291,18 @@
             },
             "displayName": "SourceLanguage",
             "rid": "ri.AiueosModule.sourceLanguage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetFormat",
+            "rid": "ri.AiueosModule.targetFormat",
             "status": {
               "type": "active"
             },
@@ -1131,18 +1332,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wasmArtifactPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WasmArtifactPath",
-            "rid": "ri.AiueosModule.wasmArtifactPath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AiueosModule",
@@ -1154,7 +1343,7 @@
     "AppViewComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,23 +1358,14 @@
           "linkTypeRid": "ri.AppViewComponent.component-renders-event.CalendarEvent",
           "objectTypeApiName": "CalendarEvent",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "hostingStore",
-          "cardinality": "ONE",
-          "displayName": "hostingStore",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TerminusDbStore.store-hosts-component.AppViewComponent",
-          "objectTypeApiName": "TerminusDbStore",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "AppViewComponent",
         "datasources": [],
-        "description": "A Svelte-based UI component rendered in the appview layer for calendar interactions.",
-        "displayName": "App View Component",
+        "description": "A deployable Svelte-based UI component (calendar-mcp-component) served via Cloudflare Workers with XRPC integration.",
+        "displayName": "AppView Component",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1194,12 +1374,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildTool": {
+          "buildTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BuildTimestamp",
+            "rid": "ri.AppViewComponent.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildTool",
-            "rid": "ri.AppViewComponent.buildTool",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AppViewComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1224,30 +1416,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.AppViewComponent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cssFramework": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CssFramework",
-            "rid": "ri.AppViewComponent.cssFramework",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deploymentTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DeploymentTimestamp",
-            "rid": "ri.AppViewComponent.deploymentTimestamp",
             "status": {
               "type": "active"
             },
@@ -1290,6 +1458,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "framework": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Framework",
+            "rid": "ri.AppViewComponent.framework",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1314,12 +1494,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routePath": {
+          "kotodamaDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoutePath",
-            "rid": "ri.AppViewComponent.routePath",
+            "displayName": "KotodamaDigest",
+            "rid": "ri.AppViewComponent.kotodamaDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AppViewComponent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AppViewComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1349,6 +1553,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wranglerWorkerName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WranglerWorkerName",
+            "rid": "ri.AppViewComponent.wranglerWorkerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AppViewComponent",
@@ -1360,7 +1576,7 @@
     "CalendarEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1377,6 +1593,15 @@
           "status": "ACTIVE"
         },
         {
+          "apiName": "drivingModule",
+          "cardinality": "ONE",
+          "displayName": "drivingModule",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AiueosModule.event-driven-by-module.CalendarEvent",
+          "objectTypeApiName": "AiueosModule",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "renderingComponent",
           "cardinality": "ONE",
           "displayName": "renderingComponent",
@@ -1384,13 +1609,31 @@
           "linkTypeRid": "ri.AppViewComponent.component-renders-event.CalendarEvent",
           "objectTypeApiName": "AppViewComponent",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-calendar-awai-to-repository-anchor.CalendarEvent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-calendar-awai-to-canonical-parent.CalendarEvent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "CalendarEvent",
         "datasources": [],
-        "description": "A scheduled event within the app-calendar system, representing a time-bound activity with participants.",
+        "description": "A scheduled calendar event managed by the app-calendar Svelte application, linked to participants and AIUEOS modules.",
         "displayName": "Calendar Event",
         "icon": {
           "color": "#2D72D2",
@@ -1400,6 +1643,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CalendarEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1496,12 +1751,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CalendarEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "recurrenceInterval": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "RecurrenceInterval",
             "rid": "ri.CalendarEvent.recurrenceInterval",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CalendarEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1566,7 +1845,7 @@
     "CalendarParticipant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1588,7 +1867,7 @@
         "aliases": [],
         "apiName": "CalendarParticipant",
         "datasources": [],
-        "description": "An entity that participates in a calendar event, such as a user or automated agent.",
+        "description": "An individual or entity registered to attend a calendar event, tracked via the registerParticipant action.",
         "displayName": "Calendar Participant",
         "icon": {
           "color": "#2D72D2",
@@ -1598,6 +1877,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attendanceRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AttendanceRate",
+            "rid": "ri.CalendarParticipant.attendanceRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CalendarParticipant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1670,24 +1973,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutomated": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAutomated",
-            "rid": "ri.CalendarParticipant.isAutomated",
+            "displayName": "IsActive",
+            "rid": "ri.CalendarParticipant.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responseStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResponseStatus",
-            "rid": "ri.CalendarParticipant.responseStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CalendarParticipant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.CalendarParticipant.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CalendarParticipant.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1740,7 +2067,7 @@
     "KotobaDatomicGraph": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1749,20 +2076,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingModule",
+          "apiName": "validatedModule",
           "cardinality": "ONE",
-          "displayName": "producingModule",
+          "displayName": "validatedModule",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AiueosModule.module-produces-graph.KotobaDatomicGraph",
+          "linkTypeRid": "ri.AiueosModule.module-validated-by-graph.KotobaDatomicGraph",
           "objectTypeApiName": "AiueosModule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "persistingStore",
-          "cardinality": "ONE",
-          "displayName": "persistingStore",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TerminusDbStore.store-persists-graph.KotobaDatomicGraph",
+          "apiName": "backingStores",
+          "cardinality": "MANY",
+          "displayName": "backingStores",
+          "linkTypeRid": "ri.KotobaDatomicGraph.graph-backed-store.TerminusDbStore",
           "objectTypeApiName": "TerminusDbStore",
           "status": "ACTIVE"
         }
@@ -1771,7 +2097,7 @@
         "aliases": [],
         "apiName": "KotobaDatomicGraph",
         "datasources": [],
-        "description": "A datomic-shaped graph structure managed by the Kotoba S-form specification for calendar data.",
+        "description": "A Kotoba S-form datomic graph used for ontology validation and parity testing across calendar modules.",
         "displayName": "Kotoba Datomic Graph",
         "icon": {
           "color": "#2D72D2",
@@ -1781,6 +2107,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaDatomicGraph.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1793,12 +2131,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomicShape": {
+          "edgeCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "DatomicShape",
-            "rid": "ri.KotobaDatomicGraph.datomicShape",
+            "displayName": "EdgeCount",
+            "rid": "ri.KotobaDatomicGraph.edgeCount",
             "status": {
               "type": "active"
             },
@@ -1865,12 +2203,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastValidatedAt": {
+          "isValid": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastValidatedAt",
-            "rid": "ri.KotobaDatomicGraph.lastValidatedAt",
+            "displayName": "IsValid",
+            "rid": "ri.KotobaDatomicGraph.isValid",
             "status": {
               "type": "active"
             },
@@ -1883,6 +2221,30 @@
             },
             "displayName": "NodeCount",
             "rid": "ri.KotobaDatomicGraph.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaDatomicGraph.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaDatomicGraph.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1913,12 +2275,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "validationStatus": {
+          "validationTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ValidationStatus",
-            "rid": "ri.KotobaDatomicGraph.validationStatus",
+            "displayName": "ValidationTimestamp",
+            "rid": "ri.KotobaDatomicGraph.validationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1935,7 +2297,7 @@
     "TerminusDbStore": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1944,19 +2306,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "persistedGraphs",
-          "cardinality": "MANY",
-          "displayName": "persistedGraphs",
-          "linkTypeRid": "ri.TerminusDbStore.store-persists-graph.KotobaDatomicGraph",
+          "apiName": "backedGraph",
+          "cardinality": "ONE",
+          "displayName": "backedGraph",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaDatomicGraph.graph-backed-store.TerminusDbStore",
           "objectTypeApiName": "KotobaDatomicGraph",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "hostedComponents",
-          "cardinality": "MANY",
-          "displayName": "hostedComponents",
-          "linkTypeRid": "ri.TerminusDbStore.store-hosts-component.AppViewComponent",
-          "objectTypeApiName": "AppViewComponent",
           "status": "ACTIVE"
         }
       ],
@@ -1964,7 +2319,7 @@
         "aliases": [],
         "apiName": "TerminusDbStore",
         "datasources": [],
-        "description": "A TerminusDB-backed persistent store used for calendar data persistence and graph operations.",
+        "description": "A TerminusDB-backed persistent store for calendar data, initialised via the init-terminusdb script.",
         "displayName": "TerminusDB Store",
         "icon": {
           "color": "#2D72D2",
@@ -1974,12 +2329,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TerminusDbStore.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.TerminusDbStore.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DocumentCount",
+            "rid": "ri.TerminusDbStore.documentCount",
             "status": {
               "type": "active"
             },
@@ -2034,36 +2413,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMigratedAt": {
+          "isHealthy": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHealthy",
+            "rid": "ri.TerminusDbStore.isHealthy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "migrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMigratedAt",
-            "rid": "ri.TerminusDbStore.lastMigratedAt",
+            "displayName": "MigrationTimestamp",
+            "rid": "ri.TerminusDbStore.migrationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "migrationStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MigrationStatus",
-            "rid": "ri.TerminusDbStore.migrationStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TerminusDbStore.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RecordCount",
-            "rid": "ri.TerminusDbStore.recordCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TerminusDbStore.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2076,6 +2467,18 @@
             },
             "displayName": "SchemaVersion",
             "rid": "ri.TerminusDbStore.schemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageSizeBytes": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StorageSizeBytes",
+            "rid": "ri.TerminusDbStore.storageSizeBytes",
             "status": {
               "type": "active"
             },
@@ -2124,54 +2527,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appCalendarAwaiGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appCalendarAwaiGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-calendar-awai-to-repository-anchor.CalendarEvent",
+          "objectTypeApiName": "CalendarEvent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appCalendarAwaiDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appCalendarAwaiDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-calendar-awai-to-canonical-parent.CalendarEvent",
+          "objectTypeApiName": "CalendarEvent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppCalendar",
-    "description": "Ontology for the network-awai app-calendar system, modelling calendar events, participants, AIUEOS dApp modules, and Kotoba datomic graph structures.",
-    "displayName": "App Calendar Ontology",
+    "description": "Governed ontology for the network-awai app-calendar system, modelling calendar events, participants, AIUEOS modules, Kotoba datomic graphs, and terminusdb stores with WASM-compiled artifact provenance",
+    "displayName": "AWAI App Calendar Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-calendar-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CalendarEvent } from './CalendarEvent.js';
-import type { TerminusDbStore } from './TerminusDbStore.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +17,24 @@ import type {
 
 export namespace AppViewComponent {
   export type PropertyKeys =
-    | 'buildTool'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
-    | 'cssFramework'
-    | 'deploymentTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'framework'
     | 'governanceStatus'
     | 'isDeployed'
-    | 'routePath'
+    | 'kotodamaDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wranglerWorkerName';
 
   export interface Links {
-    readonly hostingStore: $SingleLinkAccessor<TerminusDbStore>;
     readonly renderedEvents: CalendarEvent.ObjectSet;
   }
 
@@ -41,9 +42,15 @@ export namespace AppViewComponent {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTool'
+     *   display name: 'BuildTimestamp'
      */
-    readonly buildTool: $PropType['string'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,18 +63,6 @@ export namespace AppViewComponent {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CssFramework'
-     */
-    readonly cssFramework: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeploymentTimestamp'
-     */
-    readonly deploymentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,6 +84,12 @@ export namespace AppViewComponent {
     /**
      *   property status: active
      *
+     *   display name: 'Framework'
+     */
+    readonly framework: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -101,9 +102,21 @@ export namespace AppViewComponent {
     /**
      *   property status: active
      *
-     *   display name: 'RoutePath'
+     *   display name: 'KotodamaDigest'
      */
-    readonly routePath: $PropType['string'] | undefined;
+    readonly kotodamaDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +129,12 @@ export namespace AppViewComponent {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WranglerWorkerName'
+     */
+    readonly wranglerWorkerName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,8 +165,8 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
     strictProps: AppViewComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppViewComponent';
-    description: 'A Svelte-based UI component rendered in the appview layer for calendar interactions.';
-    displayName: 'App View Component';
+    description: 'A deployable Svelte-based UI component (calendar-mcp-component) served via Cloudflare Workers with XRPC integration.';
+    displayName: 'AppView Component';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,13 +174,12 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingStore: $ObjectMetadata.Link<TerminusDbStore, false>;
       renderedEvents: $ObjectMetadata.Link<CalendarEvent, true>;
     };
     pluralDisplayName: '';
@@ -171,9 +189,15 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTool'
+       *   display name: 'BuildTimestamp'
        */
-      buildTool: $PropertyDef<'string', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,18 +210,6 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CssFramework'
-       */
-      cssFramework: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeploymentTimestamp'
-       */
-      deploymentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,6 +231,12 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Framework'
+       */
+      framework: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -231,9 +249,21 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoutePath'
+       *   display name: 'KotodamaDigest'
        */
-      routePath: $PropertyDef<'string', 'nullable', 'single'>;
+      kotodamaDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +276,12 @@ export interface AppViewComponent extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WranglerWorkerName'
+       */
+      wranglerWorkerName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AppViewComponent';
     status: 'ACTIVE';

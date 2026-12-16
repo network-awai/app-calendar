@@ -18,25 +18,34 @@ import type {
 
 export namespace KotobaDatomicGraph {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomicShape'
+    | 'edgeCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'graphSchema'
-    | 'lastValidatedAt'
+    | 'isValid'
     | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validationStatus';
+    | 'validationTimestamp';
 
   export interface Links {
-    readonly persistingStore: $SingleLinkAccessor<TerminusDbStore>;
-    readonly producingModule: $SingleLinkAccessor<AiueosModule>;
+    readonly backingStores: TerminusDbStore.ObjectSet;
+    readonly validatedModule: $SingleLinkAccessor<AiueosModule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +55,9 @@ export namespace KotobaDatomicGraph {
     /**
      *   property status: active
      *
-     *   display name: 'DatomicShape'
+     *   display name: 'EdgeCount'
      */
-    readonly datomicShape: $PropType['string'] | undefined;
+    readonly edgeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +91,27 @@ export namespace KotobaDatomicGraph {
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'IsValid'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'NodeCount'
      */
     readonly nodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +127,9 @@ export namespace KotobaDatomicGraph {
     /**
      *   property status: active
      *
-     *   display name: 'ValidationStatus'
+     *   display name: 'ValidationTimestamp'
      */
-    readonly validationStatus: $PropType['string'] | undefined;
+    readonly validationTimestamp: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface KotobaDatomicGraph extends $ObjectTypeDefinition {
     strictProps: KotobaDatomicGraph.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaDatomicGraph';
-    description: 'A datomic-shaped graph structure managed by the Kotoba S-form specification for calendar data.';
+    description: 'A Kotoba S-form datomic graph used for ontology validation and parity testing across calendar modules.';
     displayName: 'Kotoba Datomic Graph';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface KotobaDatomicGraph extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      persistingStore: $ObjectMetadata.Link<TerminusDbStore, false>;
-      producingModule: $ObjectMetadata.Link<AiueosModule, false>;
+      backingStores: $ObjectMetadata.Link<TerminusDbStore, true>;
+      validatedModule: $ObjectMetadata.Link<AiueosModule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +197,9 @@ export interface KotobaDatomicGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomicShape'
+       *   display name: 'EdgeCount'
        */
-      datomicShape: $PropertyDef<'string', 'nullable', 'single'>;
+      edgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +233,27 @@ export interface KotobaDatomicGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'IsValid'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'NodeCount'
        */
       nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +269,9 @@ export interface KotobaDatomicGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidationStatus'
+       *   display name: 'ValidationTimestamp'
        */
-      validationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      validationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaDatomicGraph';
     status: 'ACTIVE';

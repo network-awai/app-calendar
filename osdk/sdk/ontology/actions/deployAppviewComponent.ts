@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployAppviewComponent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildTool: {
-      displayName: 'BuildTool';
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     componentName: {
@@ -27,18 +33,6 @@ export namespace deployAppviewComponent {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    cssFramework: {
-      displayName: 'CssFramework';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    deploymentTimestamp: {
-      displayName: 'DeploymentTimestamp';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -59,6 +53,12 @@ export namespace deployAppviewComponent {
       nullable: false;
       type: 'string';
     };
+    framework: {
+      displayName: 'Framework';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -71,10 +71,22 @@ export namespace deployAppviewComponent {
       nullable: true;
       type: 'boolean';
     };
-    routePath: {
-      displayName: 'RoutePath';
+    kotodamaDigest: {
+      displayName: 'KotodamaDigest';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -89,21 +101,25 @@ export namespace deployAppviewComponent {
       nullable: false;
       type: 'string';
     };
+    wranglerWorkerName: {
+      displayName: 'WranglerWorkerName';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Marks an app view component as deployed and records the deployment timestamp.
+   * Deploys a Svelte-based AppView component to Cloudflare Workers with kotodama validation.
    */
   export interface Params {
-    readonly buildTool: ActionParam.PrimitiveType<'string'>;
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly cssFramework?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly deploymentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,21 +127,29 @@ export namespace deployAppviewComponent {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly framework: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly routePath: ActionParam.PrimitiveType<'string'>;
+    readonly kotodamaDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wranglerWorkerName?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an app view component as deployed and records the deployment timestamp.
+     * Deploys a Svelte-based AppView component to Cloudflare Workers with kotodama validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployAppviewComponent.Params,
@@ -140,31 +164,34 @@ export namespace deployAppviewComponent {
 }
 
 /**
- * Marks an app view component as deployed and records the deployment timestamp.
+ * Deploys a Svelte-based AppView component to Cloudflare Workers with kotodama validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildTool
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cssFramework]
- * @param {ActionParam.PrimitiveType<"timestamp">} [deploymentTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} framework
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
- * @param {ActionParam.PrimitiveType<"string">} routePath
+ * @param {ActionParam.PrimitiveType<"string">} [kotodamaDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [wranglerWorkerName]
  */
 export interface deployAppviewComponent extends ActionDefinition<deployAppviewComponent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployAppviewComponent';
-    description: 'Marks an app view component as deployed and records the deployment timestamp.';
-    displayName: 'Deploy App View Component';
+    description: 'Deploys a Svelte-based AppView component to Cloudflare Workers with kotodama validation.';
+    displayName: 'Deploy AppView Component';
     modifiedEntities: {
       AppViewComponent: {
         created: true;
